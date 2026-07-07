@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simple-chatbot-api"
+version = "1.0.0"
+description = "OpenAI chatbot API converted from A_Simple_Chatbot.ipynb"
+requires-python = ">=3.10"
+dependencies = ["fastapi", "uvicorn", "pydantic", "openai"]
+
+[tool.setuptools]
+packages = ["chatbot", "app"]
+
+[tool.setuptools.package-dir]
+chatbot = "src/chatbot"
+app = "app"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
